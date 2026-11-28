@@ -1,8 +1,19 @@
 services:
   leet:
     image: ghcr.io/vadxx/devbox:main
+    user: user
     container_name: leet-dev
     working_dir: /home/user/work
     entrypoint: ["/bin/bash", "-c", "sleep infinity"]
+    environment:
+      - CCACHE_DIR=${CCACHE_DIR}
+      - SRC_DIR=${SRC_DIR}
+      - WORK_DIR=${WORK_DIR}
     volumes:
-      - .:/home/user/work
+      - .:${SRC_DIR}:ro
+      - leet-work:${WORK_DIR}
+      - leet-ccache:${CCACHE_DIR}
+
+volumes:
+  leet-work:
+  leet-ccache:

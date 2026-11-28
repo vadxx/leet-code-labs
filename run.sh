@@ -1,3 +1,7 @@
+#!/bin/bash
+set -e
+
+# Build
 cmake -B build -G Ninja \
     -DCMAKE_C_COMPILER=clang \
     -DCMAKE_CXX_COMPILER=clang++ \
@@ -6,4 +10,5 @@ cmake -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Debug
 
 cmake --build build
+
 ./build/leet

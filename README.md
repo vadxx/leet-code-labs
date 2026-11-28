@@ -5,6 +5,6 @@
 # https://github.com/vadxx/devbox
 
 docker compose up -d
-docker compose exec leet bash ./run.sh
+docker compose exec leet sh -c "./sync.sh && ./run.sh"
 docker compose down
 ```
