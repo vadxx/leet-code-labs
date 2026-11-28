@@ -1,0 +1,8 @@
+services:
+  leet:
+    image: ghcr.io/vadxx/devbox:main
+    container_name: leet-dev
+    working_dir: /home/user/work
+    entrypoint: ["/bin/bash", "-c", "sleep infinity"]
+    volumes:
+      - .:/home/user/work

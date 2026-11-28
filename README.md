@@ -1,14 +1,10 @@
 ## Isolated infrastructure for leet-code passing
 
 ```bash
-# reqs: clang, cmake, ninja, compilerRT
- 
-# Tip! Use my devbox container:
+# Using my devbox container:
 # https://github.com/vadxx/devbox
-# make sure that 'ssh devbox' is OK
 
-# clone this repo
-# probably you can copy this repo from host to the box:
-# scp -r leet-code-labs devbox:~/work
-sh run.sh
+docker compose up -d
+docker compose exec leet bash ./run.sh
+docker compose down
 ```
