@@ -23,4 +23,5 @@ if [ -d "$SRC_DIR" ]; then
 fi
 
 # Forward the LSP stream over docker exec.
-exec docker exec -i "$CONTAINER" clangd "$@"
+# MSYS_NO_PATHCONV prevents Git Bash from converting /home/user/work to C:/Program Files/Git/home/user/work
+MSYS_NO_PATHCONV=1 exec docker exec -i -w "$WORK_DIR" "$CONTAINER" clangd --compile-commands-dir="$WORK_DIR/build" "$@"
