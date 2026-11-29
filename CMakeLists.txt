@@ -5,7 +5,7 @@ add_compile_options(
     -fcolor-diagnostics
     -fno-omit-frame-pointer
     -Wall -Wextra -Werror
-    -Wpedantic -Wshadow -Wconversion -Wsign-conversion 
+    -Wpedantic -Wshadow -Wconversion -Wsign-conversion
     -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wundef -Wredundant-decls
 )
 
